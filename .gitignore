@@ -1,0 +1,60 @@
+# Private configuration
+.env
+.env.*
+!.env.example
+
+# Python environment and cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Private database and backups
+instance/
+backups/
+*.db
+*.sqlite
+*.sqlite3
+
+# Private user files
+uploads/
+reports/
+
+# AI datasets and model dependencies
+dataset/
+/model/
+/external_models_clean/
+
+# AI model weights
+*.pth
+*.pt
+*.onnx
+*.h5
+*.keras
+*.ckpt
+*.safetensors
+
+# Frontend
+node_modules/
+dist/
+
+# Archives and temporary files
+*.zip
+*.log
+*.tmp
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+/backups/
+
+# Old development backup scripts
+*_backup.py
+# Private authentication testing scripts
+/backend/test_authenticated_api.py
+/backend/test_liveness_api.py
+/backend/test_password_api.py

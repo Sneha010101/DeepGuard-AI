@@ -1,0 +1,202 @@
+.dg-recovery-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background:
+    radial-gradient(
+      ellipse at top,
+      #15333b 0%,
+      #08151f 55%
+    );
+  color: #edf5fa;
+}
+
+.dg-recovery-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #65cbbb;
+}
+
+.dg-recovery-brand h1 {
+  color: #edf5fa;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.dg-recovery-brand span {
+  color: #65cbbb;
+}
+
+.dg-recovery-eyebrow {
+  color: #94a9ba;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin: 12px 0 30px;
+}
+
+.dg-recovery-card {
+  width: 100%;
+  max-width: 460px;
+  background: #14232e;
+  border: 1px solid #304653;
+  border-radius: 18px;
+  padding: 35px;
+  box-shadow: 0 20px 60px #00000030;
+}
+
+.dg-recovery-card h2 {
+  font-size: 25px;
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+
+.dg-recovery-description {
+  color: #94a9ba;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.dg-recovery-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dg-recovery-form label {
+  color: #cbd5e1;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.dg-recovery-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  background: #0b1924;
+  border: 1px solid #304653;
+  border-radius: 8px;
+  color: #94a9ba;
+}
+
+.dg-recovery-input:focus-within {
+  border-color: #65cbbb;
+}
+
+.dg-recovery-input input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #edf5fa;
+  font-size: 13px;
+}
+
+.dg-recovery-input button {
+  display: flex;
+  background: transparent;
+  border: none;
+  color: #94a9ba;
+  cursor: pointer;
+}
+
+.dg-recovery-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #65cbbb;
+  color: #08151f;
+  padding: 14px;
+  margin-top: 15px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dg-recovery-submit:hover {
+  background: #8addcf;
+}
+
+.dg-recovery-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dg-recovery-back {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 25px;
+  color: #65cbbb;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.dg-recovery-error {
+  padding: 12px;
+  margin-bottom: 15px;
+  color: #fca5a5;
+  background: #ef444415;
+  border: 1px solid #ef444440;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.dg-recovery-success {
+  text-align: center;
+}
+
+.dg-recovery-success svg {
+  color: #65cbbb;
+  margin: 0 auto 22px;
+}
+
+.dg-recovery-success p {
+  color: #94a9ba;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.dg-recovery-footer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #94a9ba;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+.dg-forgot-password-link {
+  display: block;
+  text-align: right;
+  color: #65cbbb;
+  font-size: 13px;
+  text-decoration: none;
+  margin: 12px 0;
+}
+
+.dg-forgot-password-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+
+  .dg-recovery-card {
+    padding: 24px;
+  }
+
+  .dg-recovery-brand h1 {
+    font-size: 25px;
+  }
+}

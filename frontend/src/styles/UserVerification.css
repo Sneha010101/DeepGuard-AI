@@ -1,0 +1,22 @@
+.dv-card{width:min(100%,570px)}
+.dv-preview{position:relative;margin:18px 0 12px;aspect-ratio:4/3;border:1px solid #304653;background:#0b1924;border-radius:6px;overflow:hidden}
+.dv-preview[hidden]{display:none}
+.dv-preview video{width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}
+.dv-preview .dv-hidden{display:none}
+.dv-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#94a9ba}
+.dv-instruction{display:grid;gap:6px;padding:12px;border-left:3px solid #65cbbb;background:#0b1924}
+.dv-instruction small{color:#94a9ba}
+.dv-result{display:flex;align-items:flex-start;gap:12px;margin:18px 0}
+.dv-result svg{flex-shrink:0}.dv-result p{margin:5px 0}
+.dv-actions{display:grid;gap:8px;margin:16px 0}.dv-actions .du-secondary{margin:0}
+.dv-note{border-top:1px solid #263a46;padding-top:13px}
+
+/* Original verification theme */
+.du-auth-page:has(.dv-card){min-height:100vh;background:#06121c;color:#e5eef5}
+.du-auth-page:has(.dv-card) .du-auth-nav{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,5vw,70px);background:#0b1b26;border-bottom:1px solid #263c47}
+.du-auth-page:has(.dv-card) .du-auth-nav .du-brand{margin:0}
+.du-auth-page:has(.dv-card) .du-auth{min-height:calc(100vh - 66px);place-items:start center}
+.du-auth-page .du-card.dv-card{width:min(100%,620px)}
+.du-auth-page .dv-card .du-auth-title{border-bottom:1px solid #28424d;padding-bottom:12px;margin-bottom:16px}
+.du-auth-page .dv-card .du-button{color:#06251e}
+.du-auth-page .dv-card .dv-preview{border-radius:12px}
