@@ -1,349 +1,300 @@
-# DeepGuard AI
-## AI-Based Deepfake Detection and Live Face Verification System
+# DeepGuard AI — Deepfake Detection System
 
-DeepGuard AI is an AI-powered digital authenticity and
-cybersecurity platform designed to identify potentially
-manipulated images, videos, and AI-generated faces.
+DeepGuard AI is a full-stack, AI-powered application for analyzing digital media and assessing potential signs of manipulated imagery, synthetic faces, and presentation attacks. It combines machine learning, computer vision, and a web interface to support digital media verification and cybersecurity research.
 
-The system combines deep learning, live face verification,
-anti-spoofing, role-based access control, and security monitoring
-within a web-based application.
+**Live application:** [deepguard-security.up.railway.app](https://deepguard-security.up.railway.app/)
 
-## Project Objectives
+**API health check:** [Check backend availability](https://deepguard-security.up.railway.app/api/health)
 
-- Detect potentially manipulated images and videos.
-- Identify AI-generated facial images.
-- Perform live face verification using gesture challenges.
-- Reduce photographic and video replay spoofing risks.
-- Maintain detection and verification history.
-- Generate PDF analysis reports.
-- Provide centralized administration and security monitoring.
+> DeepGuard AI provides probabilistic assessments, not definitive proof of authenticity or identity. Results should be interpreted alongside other evidence, particularly in high-stakes situations.
 
-## Key Features
+## Table of Contents
 
-### User Module
+- [Problem Statement](#problem-statement)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [System Architecture](#system-architecture)
+- [AI Models and Datasets](#ai-models-and-datasets)
+- [Model Performance and Accuracy](#model-performance-and-accuracy)
+- [Installation Guide](#installation-guide)
+- [API Overview](#api-overview)
+- [Deployment](#deployment)
+- [Application Screenshots](#application-screenshots)
+- [Security and Privacy](#security-and-privacy)
+- [Future Scope](#future-scope)
 
-- User registration and authentication
-- Image deepfake detection
-- Video deepfake detection
-- AI-generated face detection
-- Live face verification
-- Seven gesture challenges
-- Detection history
-- Verification history
-- PDF report generation and download
-- Change password
-- Email OTP-based password recovery
+## Problem Statement
 
-### Administrator Module
+The increasing accessibility of generative AI and face-manipulation tools has made it easier to create convincing synthetic or altered images and videos. These technologies can be misused for impersonation, misinformation, fraud, and identity-related attacks.
 
-- Administrator authentication
-- Administrator dashboard
-- User management
-- Account blocking and deactivation
-- AI detection monitoring
-- Live verification monitoring
-- Report management
-- Advanced analytics
-- Login activity monitoring
-- Audit logs
-- Database backup and verification
-- Administrator account recovery
+Manual inspection alone is often insufficient to identify sophisticated manipulations. DeepGuard AI aims to provide an accessible application that combines multiple detection approaches, supports structured analysis, and presents understandable results to users.
 
-## AI Models
+## Features
 
-| Model | Purpose |
-|---|---|
-| Xception | Image and video deepfake detection |
-| EfficientNet-B0 | AI-generated face detection |
-| Silent-Face Anti-Spoofing | Presentation attack detection |
-| MiniFASNet V2 | Anti-spoofing inference |
-| MediaPipe Face Landmarker | Facial landmarks and gesture verification |
+| Module | Description |
+| --- | --- |
+| Image deepfake detection | Analyzes uploaded images for potential manipulation. |
+| Video deepfake detection | Analyzes video content for potential face manipulation. |
+| Synthetic face detection | Evaluates facial imagery for signs associated with AI-generated faces. |
+| Live face analysis | Supports camera-based facial analysis through the web interface. |
+| Liveness detection | Uses facial landmarks and liveness-related cues to support live-face assessment. |
+| Anti-spoofing | Supports presentation-attack detection, such as attempts using a photograph or replay. |
+| User authentication | Provides account registration, login, and logout. |
+| Detection history | Allows users to review previous analysis results. |
+| PDF reporting | Generates downloadable analysis reports. |
+| Administration | Provides administrative functionality for application management. |
 
-## Technologies Used
+Detection modules address different problems and should not be treated as interchangeable. For example, a live person may appear in a manipulated video, while a genuine photograph can still be used in a presentation attack.
 
-### Frontend
+## Technology Stack
 
-- React.js
-- Vite
-- JavaScript
-- HTML5
-- CSS3
-- Tailwind CSS
-- Lucide Icons
-- Recharts
-
-### Backend
-
-- Python 3.12
-- Flask
-- Flask-Login
-- Flask-SQLAlchemy
-- Flask-Migrate
-- Flask-Limiter
-- Flask-WTF
-
-### Artificial Intelligence
-
-- PyTorch
-- Torchvision
-- OpenCV
-- MediaPipe
-- ONNX Runtime
-- TIMM
-- NumPy
-- Scikit-learn
-
-### Database
-
-- SQLite
-- SQLAlchemy ORM
-- Alembic migrations
-
-### Additional Technologies
-
-- Argon2 password hashing
-- Gmail SMTP
-- ReportLab PDF generation
-- Git and GitHub
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, Vite, HTML, CSS, JavaScript / TypeScript |
+| Backend | Python, Flask, Flask-CORS |
+| Deep learning | PyTorch, TorchVision, timm |
+| Computer vision | OpenCV, MediaPipe |
+| Model inference | PyTorch, ONNX Runtime |
+| Data processing | NumPy, pandas, scikit-learn |
+| Database | SQLite, SQLAlchemy, Alembic / Flask-Migrate |
+| Authentication and security libraries | Flask-Login, Flask-WTF, Flask-Limiter, Argon2 |
+| Report generation | ReportLab |
+| Production server | Gunicorn |
+| Deployment | Docker, Railway |
+| Version control | Git, GitHub |
 
 ## System Architecture
 
 ```mermaid
 flowchart TD
-    A[User / Administrator] --> B[React Frontend]
-    B --> C[Flask REST API]
-    C --> D[Authentication and Security]
-    C --> E[AI Detection Engine]
-    C --> F[Live Face Verification]
-    C --> G[PDF Report Service]
-    D --> H[(SQLite Database)]
-    E --> H
-    F --> H
-    G --> H
+    U["User / Web Browser"] --> F["React + Vite Frontend"]
+    F -->|"HTTPS / REST API"| B["Flask Backend"]
+    B --> A["Authentication and Request Validation"]
+    A --> D["Detection Engine"]
+    D --> I["Image and Video Analysis"]
+    D --> S["Synthetic Face Analysis"]
+    D --> L["Liveness and Anti-Spoofing"]
+    I --> R["Detection Results"]
+    S --> R
+    L --> R
+    R --> F
+    B --> DB["SQLite Database"]
+    R --> P["PDF Reports"]
+    P --> F
+    DB --- V["Persistent Storage"]
+    P --- V
 ```
 
-## Project Structure
+The production deployment serves the frontend and backend through a single public HTTPS domain. The frontend communicates with Flask using API routes under `/api/`. AI inference runs on the backend, while persistent storage is used for application data and selected model assets.
 
-```text
-Deepfake-Detection-System/
-├── backend/
-│   ├── anti_spoofing/
-│   ├── liveness/
-│   ├── app.py
-│   ├── auth.py
-│   ├── admin_routes.py
-│   ├── password_routes.py
-│   └── models.py
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   └── package.json
-├── migrations/
-├── preprocessing/
-├── database_manager.py
-├── download.py
-├── requirements.txt
-├── .env.example
-├── .gitignore
-└── README.md
-```
+### Detection Workflow
 
-The dataset, private database, trained model weights,
-third-party model dependencies, generated reports and
-uploaded media are maintained separately.
+1. The user uploads supported media or uses the camera-based interface.
+2. The backend validates the request and prepares the input for analysis.
+3. Computer vision and the relevant detection model process the input.
+4. The application returns its assessment and associated confidence information where available.
+5. Results can be reviewed through detection history or exported as a report.
 
-## Required Model Files
+## AI Models and Datasets
 
-The following model assets are required for full AI
-functionality:
+### Model Components
 
-```text
-model/
-├── improved_best_model.pth
-├── anti_spoofing/
-│   └── minifasnet_v2.onnx
-├── liveness/
-│   └── face_landmarker.task
-└── synthetic/
-    └── synthetic_best_model.pth
+| Component | Implementation |
+| --- | --- |
+| Deepfake detection | PyTorch-based detection model |
+| Synthetic face detection | Separate PyTorch-based synthetic-face model |
+| Anti-spoofing | MiniFASNet-based ONNX inference |
+| Liveness analysis | MediaPipe face-landmark-based processing |
 
-external_models_clean/
-└── Silent-Face-Anti-Spoofing-master/
-```
+The models are used as complementary components. Large model weights are managed separately from the public source repository and are not required to be published with the code.
 
-The trained weights and external model assets are not
-included in this repository. Obtain the required assets
-separately from authorized sources, respecting their
-respective licenses and terms of use.
+### Dataset Resources
 
-## Installation
+FaceForensics++ was used during the project's dataset preparation and development workflow. It includes original facial videos and manipulated video sequences covering multiple manipulation techniques, such as Deepfakes, Face2Face, FaceSwap, FaceShifter, and NeuralTextures.
+
+The development workflow includes:
+
+- Dataset collection and validation
+- Training, validation, and test dataset preparation
+- Video frame extraction and face preprocessing
+- Model training, checkpoint evaluation, and inference integration
+
+Refer to each dataset's official access conditions, license, and usage restrictions before obtaining or redistributing its data. Raw datasets and private evaluation samples are not included in this README.
+
+### References and Acknowledgments
+
+- [FaceForensics++](https://github.com/ondyari/FaceForensics)
+- [Silent-Face Anti-Spoofing](https://github.com/minivision-ai/Silent-Face-Anti-Spoofing)
+- [PyTorch](https://pytorch.org/)
+- [MediaPipe](https://ai.google.dev/edge/mediapipe)
+- [ONNX Runtime](https://onnxruntime.ai/)
+
+External datasets, pretrained components, and libraries remain subject to their respective terms and licenses. The references above do not imply affiliation or endorsement.
+
+## Model Performance and Accuracy
+
+Quantitative performance results should be reported only after evaluation on a documented, held-out test dataset. Verified aggregate metrics are not published in this README at present.
+
+| Metric | Evaluation status |
+| --- | --- |
+| Accuracy | Not published |
+| Precision | Not published |
+| Recall | Not published |
+| F1-score | Not published |
+| ROC-AUC | Not published |
+| False acceptance / rejection rates for liveness | Not published |
+
+A reproducible evaluation should report the test dataset, split strategy, model version, classification threshold, class distribution, and hardware. Video-level and image-level metrics should be reported separately. Tests should include unseen manipulation techniques, compression levels, lighting conditions, and representative examples of both authentic and synthetic content.
+
+The deployed application has completed a backend availability check. An API health check confirms that the service responds; it does not establish detection accuracy, fairness, robustness, or security certification.
+
+## Installation Guide
 
 ### Prerequisites
 
 - Python 3.12
-- Node.js and npm
+- Node.js 22 and npm
 - Git
-- Webcam
-- Required AI model files
+- Authorized access to the required model weights
+- A webcam for live face and liveness-related features (optional)
 
-### Create Python Environment
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Sneha010101/DeepGuard-AI.git
+cd DeepGuard-AI
+```
+
+### 2. Create and activate a Python virtual environment
+
+**Windows PowerShell**
 
 ```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
-### Install Python Dependencies
+**Linux / macOS**
 
-```powershell
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install backend dependencies
+
+```bash
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-The requirements file records the local development
-environment. PyTorch CPU dependencies may require
-installation through the official PyTorch package index.
+Use a compatible CPU or GPU installation of PyTorch and TorchVision if the selected environment requires a separate installation. Follow the project's dependency versions and the official PyTorch installation guidance.
 
-Fresh-environment installation should be verified before
-deployment.
+### 4. Configure the environment and model files
 
-### Environment Configuration
+- Follow the repository's configuration definitions and any provided example environment file.
+- Configure a unique application secret key using environment variables or a local, ignored environment file.
+- Obtain the required model checkpoints and external model components through authorized sources, and place them in the directories expected by the application.
+- Do not commit actual environment files, trained model weights, private data, or credentials.
+- Use a fresh local database, rather than copying a production or personal database.
 
-Copy the sample environment file:
+To generate a random application secret locally:
 
-```powershell
-Copy-Item .env.example .env
+```bash
+python -c "import secrets; print(secrets.token_hex(48))"
 ```
 
-Generate a secure random Flask secret key:
+Keep the generated value private. Database migrations should be applied using Flask-Migrate according to the application's configuration before using a fresh database.
 
-```powershell
-python -c "import secrets; print(secrets.token_hex(32))"
-```
+### 5. Start the backend
 
-Configure the generated secret key and your own SMTP
-credentials in the local `.env` file.
+From the repository root:
 
-Never commit the actual `.env` file.
-
-### Start Backend
-
-After configuring the models and initializing the
-application database:
-
-```powershell
+```bash
 python backend/app.py
 ```
 
-Backend URL:
+The local Flask development server is expected at `http://127.0.0.1:5000`.
 
-http://127.0.0.1:5000
+### 6. Start the frontend
 
-### Start Frontend
+Open a separate terminal from the repository root:
 
-Open another terminal:
-
-```powershell
+```bash
 cd frontend
 npm ci
 npm run dev
 ```
 
-Frontend URL:
+Open the URL printed by Vite, normally `http://localhost:5173`.
 
-http://localhost:5173
+The frontend must use the corresponding local API or development proxy configuration. If the API URL is configurable, follow the repository's configuration instructions rather than hardcoding a production address into local source files.
 
-### Production Frontend Build
+> The local Flask development server is intended for development only. Use a production WSGI server when hosting the application.
 
-```powershell
-npm run build
-```
+## API Overview
 
-## Application Routes
+| Method | Route | Purpose |
+| --- | --- | --- |
+| GET | `/api/health` | Check backend availability |
+| POST | `/api/detect/image` | Submit an image for detection |
+| POST | `/api/detect/video` | Submit a video for detection |
 
-| Page | Route |
-|---|---|
-| Home | / |
-| User Login | /login |
-| User Registration | /signup |
-| Forgot Password | /forgot-password |
-| User Dashboard | /user/dashboard |
-| Admin Login | /admin/login |
-| Admin Dashboard | /admin/dashboard |
-| Backend Health Check | /api/health |
+Detection endpoints should be used through the application or with the appropriate authentication and request format defined by its API implementation.
 
-## Security Features
+## Deployment
 
-- Argon2 password hashing
-- Role-based access control
-- CSRF protection
-- API rate limiting
-- Session management and revocation
-- Email OTP password recovery
-- Administrator recovery
-- Login activity tracking
-- Administrative audit logs
-- Database backups
-- Server-side liveness access checks
+DeepGuard AI is deployed using a Docker-based architecture on Railway. The production container builds and serves the frontend together with the Flask API, using Gunicorn as the production WSGI server. Database migrations and model-integrity checks are performed during deployment startup.
 
-## Dataset
+- **Public application:** [Open DeepGuard AI](https://deepguard-security.up.railway.app/)
+- **Backend health:** [Check API status](https://deepguard-security.up.railway.app/api/health)
 
-FaceForensics++ was used as part of the image and video
-deepfake detection training and evaluation workflow.
+Production credentials, internal infrastructure identifiers, environment values, and storage details are intentionally omitted. Availability is subject to the hosting provider's resource limits and account plan.
 
-The preprocessing pipeline includes:
+## Application Screenshots
 
-- Dataset verification
-- Dataset splitting
-- Video frame extraction
-- Facial region extraction
+Screenshots can be added to this section after reviewing them for sensitive information. Suggested views include:
 
-Dataset redistribution is subject to its original
-terms and conditions.
+| View | Suggested content |
+| --- | --- |
+| Home page | Public landing page and application navigation |
+| User dashboard | An anonymized demonstration account |
+| Image detection | Result using a public or consented sample |
+| Video detection | Result using a public or consented sample |
+| Live detection | Non-identifying or consented demonstration |
+| Report generation | A redacted example report |
 
-## Model Evaluation
+<!-- When reviewed screenshots are available, upload them under docs/screenshots/ and embed them here with descriptive Markdown alt text. Do not include personal email addresses, user records, credentials, private media, or administrative secrets. -->
 
-The retained Xception model was evaluated on 4,153
-cropped test frames.
+## Security and Privacy
 
-| Metric | Result |
-|---|---:|
-| Correct classification | 66.24% |
-| Balanced accuracy measure | 63.68% |
-| Uncertain predictions | 19.14% |
-| Incorrect predictions | 14.62% |
+DeepGuard AI processes potentially sensitive facial imagery and videos. Use only media for which you have appropriate permission, and avoid submitting sensitive information to a public demonstration deployment.
 
-These results apply to the specific evaluation dataset
-and decision thresholds. They do not guarantee equivalent
-performance on unseen real-world media.
+The public repository should exclude:
 
-## Limitations
+- Real environment files, passwords, secret keys, API tokens, and SSH keys
+- Local or production databases and database backups
+- User-uploaded media, reports, and private test samples
+- Restricted datasets, large model checkpoints, and external assets that cannot be redistributed
+- Private deployment configuration values and infrastructure identifiers
+- Virtual environments, dependency directories, and generated build artifacts
 
-- AI-based predictions are not definitive proof of authenticity.
-- Detection performance depends on image and video quality.
-- Unseen manipulation techniques may reduce accuracy.
-- Live face verification does not establish a person's identity.
-- Anti-spoofing may not detect every presentation attack.
-- Independent evaluation of the synthetic face model remains necessary.
-- Comprehensive production security auditing remains necessary.
+Keep secrets in a private environment configuration or a hosting provider's secret-management facility. Review access controls, upload validation, data retention, and dependency vulnerabilities before production use. Rotate any credential that has been exposed. The application is a research and development project, not a certified security or identity-verification product.
 
 ## Future Scope
 
-- Improved deepfake detection accuracy
-- Audio deepfake detection
-- Multimodal detection
-- Explainable AI visualizations
-- Cloud deployment
-- Improved independent model evaluation
+- Evaluate additional manipulation techniques and previously unseen synthetic media.
+- Improve cross-dataset generalization and robustness to compression and low-light imagery.
+- Optimize inference memory, latency, and resource consumption.
+- Expand liveness and presentation-attack evaluation under diverse real-world conditions.
+- Add explainability tools to help users interpret detection decisions.
+- Improve automated testing, security review, monitoring, and data retention controls.
+- Explore privacy-preserving processing and scalable deployment options.
 
-## Developer
+## License and Usage
 
-Sneha Deepak Panchal
+Review the repository's license and the terms of any third-party datasets, model components, and dependencies before using or redistributing the project. Do not assume that public repository access grants permission to redistribute restricted data or model weights.
 
-MCA Student | Artificial Intelligence and Cybersecurity
+---
 
-## Disclaimer
-
-DeepGuard AI is an academic and research-oriented project.
-Its predictions should be used as supporting indicators,
-not as definitive forensic, legal, or identity evidence.
+**DeepGuard AI** | AI · Computer Vision · Cybersecurity · Digital Media Verification
